@@ -1,0 +1,79 @@
+{
+  "projectType": "cli-tool",
+  "projectName": "Aikido Safe Chain",
+  "projectDescription": "A security tool that wraps npm, yarn, pnpm, pip, and other package managers to block malware and overly-new packages before they reach your machine or CI/CD pipeline.",
+  "theme": "aspen",
+  "primaryColor": "#6655ee",
+  "lightColor": "#b4a4e4",
+  "darkColor": null,
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "installation",
+              "how-it-works"
+            ]
+          },
+          {
+            "group": "Configuration",
+            "pages": [
+              "configuration/logging",
+              "configuration/minimum-package-age",
+              "configuration/custom-registries",
+              "configuration/shell-integration"
+            ]
+          },
+          {
+            "group": "CI/CD",
+            "pages": [
+              "cicd/overview",
+              "cicd/github-actions",
+              "cicd/other-platforms"
+            ]
+          },
+          {
+            "group": "Reference",
+            "pages": [
+              "reference/commands",
+              "reference/environment-variables",
+              "reference/config-file",
+              "reference/troubleshooting"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Real-time malware detection via local proxy intercepting npm and PyPI downloads",
+    "Minimum package age enforcement (default 48 hours) to block newly published suspicious packages",
+    "Shell integration for bash, zsh, fish, and PowerShell — wraps npm, yarn, pnpm, pip, uv, poetry, and more",
+    "CI/CD support with executable shims for GitHub Actions, GitLab, CircleCI, Jenkins, Bitbucket, and Azure Pipelines",
+    "Tokenless and free — no account or build data sharing required",
+    "Custom registry support for private npm and PyPI registries",
+    "Package exclusion lists to trust specific packages or entire scopes"
+  ],
+  "publicApiSurface": [
+    "safe-chain (CLI binary)",
+    "safe-chain setup",
+    "safe-chain teardown",
+    "safe-chain --version",
+    "aikido-npm / aikido-npx / aikido-yarn / aikido-pnpm / aikido-pnpx",
+    "aikido-bun / aikido-bunx",
+    "aikido-pip / aikido-pip3 / aikido-uv / aikido-poetry / aikido-pipx",
+    "--safe-chain-logging=silent|normal|verbose",
+    "--safe-chain-minimum-package-age-hours=<hours>",
+    "--safe-chain-skip-minimum-package-age",
+    "SAFE_CHAIN_LOGGING environment variable",
+    "SAFE_CHAIN_MINIMUM_PACKAGE_AGE_HOURS environment variable",
+    "SAFE_CHAIN_MINIMUM_PACKAGE_AGE_EXCLUSIONS environment variable",
+    "SAFE_CHAIN_NPM_CUSTOM_REGISTRIES environment variable",
+    "SAFE_CHAIN_PIP_CUSTOM_REGISTRIES environment variable",
+    "~/.safe-chain/config.json configuration file"
+  ]
+}

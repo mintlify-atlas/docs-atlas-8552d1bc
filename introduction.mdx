@@ -1,0 +1,81 @@
+---
+title: "Aikido Safe Chain"
+description: "Protect your developer machine and CI/CD pipelines from malicious npm and PyPI packages — free, tokenless, and transparent."
+---
+
+Aikido Safe Chain wraps your package managers with a lightweight local proxy that checks every package download against real-time threat intelligence. If malware is detected — or if a package was published too recently to be trusted — Safe Chain stops the installation before any malicious code reaches your machine.
+
+**No account required. No build data shared. Free to use.**
+
+<CardGroup cols={2}>
+  <Card title="Install Safe Chain" icon="download" href="/installation">
+    Get up and running in under a minute with a single install command
+  </Card>
+  <Card title="How it works" icon="shield-halved" href="/how-it-works">
+    Learn how the proxy intercepts package downloads and detects threats
+  </Card>
+  <Card title="Configure" icon="sliders" href="/configuration/logging">
+    Tune logging, package age thresholds, and custom registries
+  </Card>
+  <Card title="Use in CI/CD" icon="circle-play" href="/cicd/overview">
+    Protect GitHub Actions, GitLab, CircleCI, Jenkins, and more
+  </Card>
+</CardGroup>
+
+## Supported package managers
+
+Safe Chain protects all major JavaScript and Python package managers:
+
+<CardGroup cols={2}>
+  <Card title="JavaScript / Node.js" icon="node-js">
+    npm, npx, yarn, pnpm, pnpx, bun, bunx
+  </Card>
+  <Card title="Python" icon="python">
+    pip, pip3, uv, poetry, pipx, python, python3
+  </Card>
+</CardGroup>
+
+## Key features
+
+<CardGroup cols={2}>
+  <Card title="Real-time malware detection" icon="bug-slash">
+    Packages are checked against [Aikido Intel](https://intel.aikido.dev/?tab=malware) threat intelligence before they reach your machine
+  </Card>
+  <Card title="Minimum package age" icon="clock">
+    Newly published packages (under 48 hours old by default) are blocked during the highest-risk window
+  </Card>
+  <Card title="Shell integration" icon="terminal">
+    Works transparently with bash, zsh, fish, PowerShell, and PowerShell Core — no changes to your workflow
+  </Card>
+  <Card title="Private registry support" icon="building-lock">
+    Scan packages from custom or private npm and PyPI registries
+  </Card>
+</CardGroup>
+
+## Quick install
+
+<Steps>
+  <Step title="Run the installer">
+    **Unix/Linux/macOS:**
+    ```bash
+    curl -fsSL https://github.com/AikidoSec/safe-chain/releases/latest/download/install-safe-chain.sh | sh
+    ```
+    **Windows (PowerShell):**
+    ```powershell
+    iex (iwr "https://github.com/AikidoSec/safe-chain/releases/latest/download/install-safe-chain.ps1" -UseBasicParsing)
+    ```
+  </Step>
+  <Step title="Restart your terminal">
+    Shell aliases are loaded from your startup file. A terminal restart is required for them to take effect.
+  </Step>
+  <Step title="Verify the installation">
+    ```bash
+    npm safe-chain-verify
+    ```
+    You should see: `OK: Safe-chain works!`
+  </Step>
+</Steps>
+
+<Tip>
+  Looking to protect a CI/CD pipeline? See the [CI/CD overview](/cicd/overview) for drop-in examples for GitHub Actions, GitLab, CircleCI, Jenkins, Bitbucket, and Azure Pipelines.
+</Tip>

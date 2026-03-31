@@ -1,0 +1,59 @@
+---
+title: "Logging"
+description: "Control Safe Chain's output verbosity with logging flags and environment variables"
+---
+
+Safe Chain's logging level determines how much output it prints alongside your package manager commands. You can configure it per-command or as a default for your session or environment.
+
+## Priority order
+
+When multiple sources are set, Safe Chain applies the following priority:
+
+1. CLI argument `--safe-chain-logging` (highest)
+2. Environment variable `SAFE_CHAIN_LOGGING`
+3. Default: `normal`
+
+## Logging levels
+
+| Level | Description |
+|-------|-------------|
+| `silent` | Suppresses all Safe Chain output except when malware is blocked. The package manager output is written to stdout as normal, and Safe Chain only writes a short message if it has blocked malware and causes the process to exit. |
+| `normal` | Standard informational output. This is the default. |
+| `verbose` | Detailed diagnostic output from Safe Chain. Useful for troubleshooting issues or understanding what Safe Chain is doing behind the scenes. |
+
+## Configuration
+
+<Tabs>
+  <Tab title="CLI argument">
+    Pass `--safe-chain-logging=<level>` to any wrapped package manager command. This takes highest priority and applies only to that invocation.
+
+    ```bash
+    npm install express --safe-chain-logging=silent
+    ```
+
+    ```bash
+    npm install express --safe-chain-logging=verbose
+    ```
+
+    Valid values: `silent`, `normal`, `verbose`
+  </Tab>
+  <Tab title="Environment variable">
+    Set `SAFE_CHAIN_LOGGING` in your shell session or CI/CD environment to apply a default logging level to all package manager commands.
+
+    ```bash
+    export SAFE_CHAIN_LOGGING=verbose
+    npm install express
+    ```
+
+    ```bash
+    export SAFE_CHAIN_LOGGING=silent
+    pip install requests
+    ```
+
+    Valid values: `silent`, `normal`, `verbose`
+  </Tab>
+</Tabs>
+
+<Note>
+  The `normal` level is used as the fallback whenever the configured value is missing or not one of the three valid options.
+</Note>
